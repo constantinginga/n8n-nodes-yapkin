@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-yapkin.yapkin",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Miscellaneous"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/constantinginga/n8n-nodes-yapkin?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/constantinginga/n8n-nodes-yapkin?tab=readme-ov-file"
+			}
+		]
+	}
+}
