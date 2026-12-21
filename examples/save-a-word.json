@@ -1,0 +1,57 @@
+{
+	"name": "Yapkin: save a word with a suggested meaning",
+	"nodes": [
+		{
+			"parameters": {},
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"assignments": {
+					"assignments": [
+						{ "id": "1", "name": "text", "value": "la cuenta", "type": "string" },
+						{ "id": "2", "name": "context", "value": "¿Me trae la cuenta, por favor?", "type": "string" }
+					]
+				},
+				"options": {}
+			},
+			"name": "Word",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "meaning",
+				"operation": "suggest",
+				"text": "={{ $json.text }}",
+				"additionalFields": { "context": "={{ $json.context }}" }
+			},
+			"name": "Suggest meaning",
+			"type": "n8n-nodes-yapkin.yapkin",
+			"typeVersion": 1,
+			"position": [440, 0]
+		},
+		{
+			"parameters": {
+				"resource": "flashcard",
+				"operation": "save",
+				"text": "={{ $('Word').item.json.text }}",
+				"meaning": "={{ $json.meaning }}",
+				"additionalFields": {}
+			},
+			"name": "Save flashcard",
+			"type": "n8n-nodes-yapkin.yapkin",
+			"typeVersion": 1,
+			"position": [660, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": { "main": [[{ "node": "Word", "type": "main", "index": 0 }]] },
+		"Word": { "main": [[{ "node": "Suggest meaning", "type": "main", "index": 0 }]] },
+		"Suggest meaning": { "main": [[{ "node": "Save flashcard", "type": "main", "index": 0 }]] }
+	}
+}
