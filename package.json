@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-yapkin",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for the Yapkin language-learning API: save words and phrases to your flashcards, get meaning suggestions and see what is due to review.",
 	"license": "MIT",
 	"homepage": "https://yapkin.app/developers",
